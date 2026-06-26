@@ -26,6 +26,8 @@
         <td th:text="${customer.email}"></td>
         <td th:text="${customer.address}"></td>
         <td>
+            <a th:href="@{/customers/{id}(id=${customer.id})}">Просмотр</a>
+            <a th:href="@{/customers/{id}/edit(id=${customer.id})}">Редактировать</a>
             <a th:href="@{/customers/{id}/delete(id=${customer.id})}"
                onclick="return confirm('Удалить клиента?')">Удалить</a>
         </td>

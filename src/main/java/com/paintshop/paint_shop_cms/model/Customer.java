@@ -16,6 +16,7 @@ public class Customer {
     private String phone;
     private String address;
     private String note;
+    private String email;
 
     public Customer(String name, String phone, String address, String note) {
         this.name = name;
@@ -65,6 +66,14 @@ public class Customer {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
 }

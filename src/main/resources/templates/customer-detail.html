@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Клиент</title>
+</head>
+<body>
+<h2>Карточка клиента</h2>
+
+<table border="1" cellpadding="8" style="margin-top: 20px;">
+    <tr>
+        <th>ID</th>
+        <td th:text="${customer.id}"></td>
+    </tr>
+    <tr>
+        <th>Имя</th>
+        <td th:text="${customer.name}"></td>
+    </tr>
+    <tr>
+        <th>Телефон</th>
+        <td th:text="${customer.phone}"></td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td th:text="${customer.email}"></td>
+    </tr>
+    <tr>
+        <th>Адрес</th>
+        <td th:text="${customer.address}"></td>
+    </tr>
+    <tr>
+        <th>Заметка</th>
+        <td th:text="${customer.note}"></td>
+    </tr>
+</table>
+
+<div style="margin-top: 20px;">
+    <a th:href="@{/customers}">Назад к списку</a>
+    <a th:href="@{/customers/{id}/edit(id=${customer.id})}" style="margin-left: 20px;">Редактировать</a>
+</div>
+</body>
+</html>

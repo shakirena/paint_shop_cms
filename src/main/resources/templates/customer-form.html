@@ -2,12 +2,14 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Новый клиент</title>
+    <title th:text="${customer.id != null} ? 'Редактирование клиента' : 'Новый клиент'">Клиент</title>
 </head>
 <body>
-<h2>Добавить клиента</h2>
+<h2 th:text="${customer.id != null} ? 'Редактировать клиента' : 'Добавить клиента'">Клиент</h2>
 
-<form th:action="@{/customers}" th:object="${customer}" method="post">
+<form th:action="${customer.id != null} ? @{/customers/{id}/edit(id=${customer.id})} : @{/customers}"
+      th:object="${customer}" method="post">
+    <input type="hidden" th:if="${customer.id != null}" th:field="*{id}"/>
     <div>
         <label>Имя:</label>
         <input type="text" th:field="*{name}" required/>
@@ -18,19 +20,19 @@
     </div>
     <div>
         <label>Email:</label>
-        <input type="email" th:field="*{email}"/>
+        <input type="email" th:field="*{email}" placeholder="email@example.com"/>
     </div>
     <div>
         <label>Адрес:</label>
         <input type="text" th:field="*{address}"/>
     </div>
+    <div>
+        <label>Заметка:</label>
+        <input type="text" th:field="*{note}"/>
+    </div>
     <button type="submit">Сохранить</button>
 </form>
 
 <a th:href="@{/customers}">Назад к списку</a>
-</body>
-</html>
-<body>
-
 </body>
 </html>
