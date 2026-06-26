@@ -14,12 +14,14 @@ public class Customer {
     private String name;
 
     private String phone;
+    private String email;
     private String address;
     private String note;
 
-    public Customer(String name, String phone, String address, String note) {
+    public Customer(String name, String phone, String email, String address, String note) {
         this.name = name;
         this.phone = phone;
+        this.email = email;
         this.address = address;
         this.note = note;
     }
@@ -45,6 +47,14 @@ public class Customer {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getAddress() {
