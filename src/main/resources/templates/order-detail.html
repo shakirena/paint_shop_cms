@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .field { margin-bottom: 12px; }
+        .label { font-weight: bold; }
+        .nav { margin-bottom: 20px; }
+        .actions { margin-top: 20px; }
+    </style>
+</head>
+<body>
+<nav class="nav">
+    <a th:href="@{/orders}">Заказы</a> |
+    <a th:href="@{/customers}">Клиенты</a> |
+    <form th:action="@{/logout}" method="post" style="display:inline">
+        <button type="submit">Выйти</button>
+    </form>
+</nav>
+<h1>Заказ #<span th:text="${order.id}"></span></h1>
+<div class="field">
+    <span class="label">Название:</span>
+    <span th:text="${order.title}" data-testid="order-detail-title"></span>
+</div>
+<div class="field">
+    <span class="label">Описание:</span>
+    <span th:text="${order.description}" data-testid="order-detail-description"></span>
+</div>
+<div class="field">
+    <span class="label">Клиент:</span>
+    <span th:text="${order.customer.name}" data-testid="order-detail-customer"></span>
+</div>
+<div class="field">
+    <span class="label">Исполнитель:</span>
+    <span th:text="${order.user.username}" data-testid="order-detail-user"></span>
+</div>
+<div class="field">
+    <span class="label">Дата создания:</span>
+    <span th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}" data-testid="order-detail-date"></span>
+</div>
+<div class="actions">
+    <a th:href="@{/orders/{id}/edit(id=${order.id})}" data-testid="edit-order-detail">Редактировать</a>
+    <a th:href="@{/orders}">Назад к списку</a>
+</div>
+</body>
+</html>

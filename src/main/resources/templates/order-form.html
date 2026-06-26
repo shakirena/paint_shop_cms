@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type=text], select, textarea { width: 400px; padding: 6px; }
+        textarea { height: 120px; }
+        .nav { margin-bottom: 20px; }
+        .actions { margin-top: 20px; }
+    </style>
+</head>
+<body>
+<nav class="nav">
+    <a th:href="@{/orders}">Заказы</a> |
+    <a th:href="@{/customers}">Клиенты</a> |
+    <form th:action="@{/logout}" method="post" style="display:inline">
+        <button type="submit">Выйти</button>
+    </form>
+</nav>
+<h1 th:text="${order.id == null ? 'Создать заказ' : 'Редактировать заказ'}">Заказ</h1>
+<form th:action="${order.id == null ? '/orders' : '/orders/' + order.id + '/edit'}"
+      th:object="${order}"
+      method="post">
+
+    <div class="form-group">
+        <label for="title">Название *</label>
+        <input type="text" id="title" th:field="*{title}" required data-testid="order-title"/>
+    </div>
+
+    <div class="form-group">
+        <label for="description">Описание</label>
+        <textarea id="description" th:field="*{description}" data-testid="order-description"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="customer">Клиент *</label>
+        <select id="customer" name="customer.id" required data-testid="order-customer">
+            <option value="">-- Выберите клиента --</option>
+            <option th:each="c : ${customers}"
+                    th:value="${c.id}"
+                    th:text="${c.name}"
+                    th:selected="${order.customer != null and order.customer.id == c.id}">
+            </option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="user">Исполнитель *</label>
+        <select id="user" name="user.id" required data-testid="order-user">
+            <option value="">-- Выберите исполнителя --</option>
+            <option th:each="u : ${users}"
+                    th:value="${u.id}"
+                    th:text="${u.username}"
+                    th:selected="${order.user != null and order.user.id == u.id}">
+            </option>
+        </select>
+    </div>
+
+    <div class="actions">
+        <button type="submit" data-testid="submit-order">Сохранить</button>
+        <a th:href="@{/orders}">Отмена</a>
+    </div>
+</form>
+</body>
+</html>
