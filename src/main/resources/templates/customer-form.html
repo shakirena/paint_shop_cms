@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Новый клиент</title>
+</head>
+<body>
+<h2>Добавить клиента</h2>
+
+<form th:action="@{/customers}" th:object="${customer}" method="post">
+    <div>
+        <label>Имя:</label>
+        <input type="text" th:field="*{name}" required/>
+    </div>
+    <div>
+        <label>Телефон:</label>
+        <input type="text" th:field="*{phone}"/>
+    </div>
+    <div>
+        <label>Email:</label>
+        <input type="email" th:field="*{email}"/>
+    </div>
+    <div>
+        <label>Адрес:</label>
+        <input type="text" th:field="*{address}"/>
+    </div>
+    <button type="submit">Сохранить</button>
+</form>
+
+<a th:href="@{/customers}">Назад к списку</a>
+</body>
+</html>
+<body>
+
+</body>
+</html>
