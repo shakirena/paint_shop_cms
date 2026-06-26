@@ -34,6 +34,35 @@ public class CustomerController {
         return "redirect:/customers";
     }
 
+    @GetMapping("/{id}")
+    public String viewCustomer(@PathVariable Long id, Model model) {
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid customer id: " + id));
+        model.addAttribute("customer", customer);
+        return "customer-detail";
+    }
+
+    @GetMapping("/{id}/edit")
+    public String editCustomerForm(@PathVariable Long id, Model model) {
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid customer id: " + id));
+        model.addAttribute("customer", customer);
+        return "customer-form";
+    }
+
+    @PostMapping("/{id}/edit")
+    public String updateCustomer(@PathVariable Long id, @ModelAttribute Customer customer) {
+        Customer existing = customerRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid customer id: " + id));
+        existing.setName(customer.getName());
+        existing.setPhone(customer.getPhone());
+        existing.setAddress(customer.getAddress());
+        existing.setNote(customer.getNote());
+        existing.setEmail(customer.getEmail());
+        customerRepository.save(existing);
+        return "redirect:/customers";
+    }
+
     @GetMapping("/{id}/delete")
     public String deleteCustomer(@PathVariable Long id) {
         customerRepository.deleteById(id);
