@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${user.id} != null ? 'Редактировать пользователя' : 'Новый пользователь'">Пользователь</title>
+</head>
+<body>
+<h2 th:text="${user.id} != null ? 'Редактировать пользователя' : 'Создать пользователя'">Пользователь</h2>
+
+<form th:object="${user}" method="post"
+      th:action="${user.id} != null ? @{/users/{id}/edit(id=${user.id})} : @{/users}">
+    <div>
+        <label>Логин:</label>
+        <input type="text" th:field="*{login}" required data-testid="user-login"/>
+    </div>
+    <div>
+        <label>Имя пользователя:</label>
+        <input type="text" th:field="*{username}" required data-testid="user-username"/>
+    </div>
+    <div>
+        <label>Пароль:</label>
+        <input type="password" name="password"
+               th:required="${user.id} == null"
+               th:placeholder="${user.id} != null ? 'Оставить пустым для сохранения текущего' : ''"
+               data-testid="user-password"/>
+    </div>
+    <div>
+        <label>Роль:</label>
+        <select th:field="*{role}" required data-testid="user-role">
+            <option value="ADMIN">ADMIN</option>
+            <option value="MANAGER">MANAGER</option>
+            <option value="MECHANIC">MECHANIC</option>
+            <option value="CLIENT">CLIENT</option>
+        </select>
+    </div>
+    <button type="submit" data-testid="submit-user">Сохранить</button>
+    <a th:href="@{/users}" data-testid="cancel-user">Отмена</a>
+</form>
+</body>
+</html>

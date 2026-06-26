@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователи</title>
+</head>
+<body>
+<h2>Управление пользователями</h2>
+
+<p th:if="${param.error}" style="color: red;" data-testid="user-error">
+    Нельзя удалить собственную учётную запись
+</p>
+
+<a th:href="@{/users/new}" data-testid="create-user">+ Создать пользователя</a>
+
+<table border="1" cellpadding="8" style="margin-top: 20px;">
+    <tr>
+        <th>№</th>
+        <th>Логин</th>
+        <th>Имя пользователя</th>
+        <th>Роль</th>
+        <th>Действия</th>
+    </tr>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.login}"></td>
+        <td th:text="${user.username}"></td>
+        <td th:text="${user.role}"></td>
+        <td>
+            <a th:href="@{/users/{id}/edit(id=${user.id})}"
+               th:attr="data-testid='edit-user-' + ${user.id}">Редактировать</a>
+            <a th:href="@{/users/{id}/delete(id=${user.id})}"
+               th:attr="data-testid='delete-user-' + ${user.id}"
+               onclick="return confirm('Удалить пользователя?')">Удалить</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
